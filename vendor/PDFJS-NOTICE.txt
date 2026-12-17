@@ -1,0 +1,7 @@
+Mozilla PDF.js, pdfjs-dist 5.6.205
+Copyright 2024 Mozilla Foundation
+https://github.com/mozilla/pdf.js
+https://www.npmjs.com/package/pdfjs-dist/v/5.6.205
+Distributed under Apache License 2.0. See PDFJS-LICENSE.txt.
+Unmodified build files: pdf.min.mjs and pdf.worker.min.mjs.
+Loaded on demand for local text extraction from PDF documents.

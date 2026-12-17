@@ -1,0 +1,103 @@
+{
+  "sha": "ce57fd267ee4150a86e72e2000a739703fa0a0b57c5a69a08f7c8a85e3a3701a",
+  "method": 4,
+  "excluded": [
+    "cisMaleAdult32",
+    "cisMaleAdult34",
+    "cisMaleAdult36",
+    "cisMaleAdult40",
+    "cisMaleAdult44",
+    "cisMaleAdult46",
+    "cisMaleAdult48",
+    "cisMaleAdult50",
+    "cisFemaleAdult28",
+    "cisFemaleAdult32",
+    "cisFemaleAdult40",
+    "cisFemaleAdult44",
+    "cisFemaleAdult30",
+    "cisFemaleAdult34",
+    "cisFemaleAdult42",
+    "cisFemaleAdult46",
+    "cisMaleAdult38",
+    "cisFemaleAdult36"
+  ],
+  "styles": [
+    "Simone",
+    "Huey",
+    "Sven",
+    "Bella",
+    "Bibi",
+    "Yuri",
+    "Jett",
+    "Diana",
+    "Tina",
+    "Toni",
+    "Hannah",
+    "Sasha",
+    "Otis"
+  ],
+  "groups": [
+    "cisFemaleAdult38",
+    "cisMaleAdult42",
+    "OtisWaist420",
+    "OtisWaist446",
+    "OtisWaist472",
+    "OtisWaist498",
+    "OtisWaist524",
+    "OtisWaist550"
+  ],
+  "summary": [
+    {
+      "key": "Simon",
+      "n": 140,
+      "before": 28.388686483934773,
+      "after": 17.645068588080058,
+      "hitsBefore": 114,
+      "hitsAfter": 134,
+      "allBefore": 3,
+      "allAfter": 11,
+      "applied": 54,
+      "worse": 3,
+      "failed": 0
+    },
+    {
+      "key": "Teagan",
+      "n": 140,
+      "before": 28.388686483934773,
+      "after": 27.329497146011537,
+      "hitsBefore": 114,
+      "hitsAfter": 118,
+      "allBefore": 3,
+      "allAfter": 4,
+      "applied": 17,
+      "worse": 7,
+      "failed": 0
+    },
+    {
+      "key": "Brian",
+      "n": 140,
+      "before": 28.388686483934773,
+      "after": 20.471529387161482,
+      "hitsBefore": 114,
+      "hitsAfter": 133,
+      "allBefore": 3,
+      "allAfter": 8,
+      "applied": 65,
+      "worse": 11,
+      "failed": 0
+    },
+    {
+      "key": "Breanna",
+      "n": 140,
+      "before": 28.388686483934773,
+      "after": 23.20452088152003,
+      "hitsBefore": 114,
+      "hitsAfter": 123,
+      "allBefore": 3,
+      "allAfter": 3,
+      "applied": 29,
+      "worse": 4,
+      "failed": 0
+    }
+  ]
+}
