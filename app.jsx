@@ -1,3 +1,4 @@
+import {ProfileTable,TimeLog} from './inspection.jsx'
 import {useState as use,useEffect,useRef,useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
 import {PanelLeft,SquarePen,Search,ChevronRight,ChevronDown,ArrowUp,ArrowDown,ArrowRight,Plus,FolderOpen,BookOpen,FlaskConical,ScanLine,Menu,MoreHorizontal,X,MessagesSquare,MessageSquare,BookMarked,GitBranch,Play,Upload,Download,RotateCcw,Check,CheckCheck,Clock3,SlidersHorizontal,Layers,RefreshCw,Image as Photo,Paperclip,FileSpreadsheet,FileBox,FileText,Save,Settings2,CircleHelp,ArrowUpRight,Trash2,Undo2,Combine,Shirt,ChartNoAxesCombined,History,FileInput,Copy,Columns2,CircleAlert,Square,Pause,PencilLine,Target,PanelRight,Library,HardDrive,Expand} from 'lucide-react'
@@ -66,7 +67,7 @@ function Workbench(){
  async function generate(input=t.form,q='按当前尺寸生成纸样'){
   if(busy)return
   try{
-   const x=first({...t,form:input,text:'',...(ready?{id:uid(),title:s.title+' · 改版 '+(db.tasks.filter(x=>x.sid===s.id).length),demo:false,log:[],base:0,active:0,versions:[],stamps:[]}: {})},rules,q)
+   const x=first({...t,form:input,text:'',...(ready?{id:uid(),title:s.title+' · 改版 '+(db.tasks.filter(x=>x.sid===s.id).length),demo:false,logsByVersion:{},log:[],base:0,active:0,versions:[],stamps:[]}: {})},rules,q)
    const altered=ready&&keys.some(k=>t.inputs[k]!==x.inputs[k])
    x.previous=ready&&(altered||t.model!==x.model)?before(altered):null
    if(x.previous)x.base=-1
@@ -84,9 +85,9 @@ function Workbench(){
    if(dirty)return error(Error('尺寸或方法已变，请先生成新的首稿。'))
    if(t.versions.length>61)return error(Error('已保存多轮记录，请新建同款任务继续。'))
    close();E('');stop.current=false;focusResult();Z('diff');T('ecx')
-   const origin=t.demo?{...t,versions:[t.versions[0]],active:0}:t
+   const origin=t.demo&&!t.logsByVersion?{...t,versions:[t.versions[0]],active:0}:t
    let start=origin.active,last=start,versions=origin.versions,done=0
-   if(t.demo)update({active:0,base:0})
+   if(origin!==t)update({active:0,base:0})
    try{
     const next=run(origin)
     for(let i=origin.versions.length;i<next.length;i++){
@@ -107,7 +108,7 @@ function Workbench(){
    Z(j===0&&selected===0?'single':'diff')
  }
  function candidate(i,d){
-   const x={...t,stamps:[],warning:d.warning,id:uid(),title:s.title+' · '+methods[i],model:i,m:i,versions:[{values:d.values,cap:d.cap,reason:methods[i]+' · 独立首稿',tried:1,rejected:0,kept:true}],active:0,base:-1,previous:before(false),kind:'draft',demo:false,log:[{q:'使用'+methods[i],a:'已创建独立任务，保留旧稿。'}],text:''}
+   const x={...t,stamps:[],logsByVersion:{},warning:d.warning,id:uid(),title:s.title+' · '+methods[i],model:i,m:i,versions:[{values:d.values,cap:d.cap,reason:methods[i]+' · 独立首稿',tried:1,rejected:0,kept:true}],active:0,base:-1,previous:before(false),kind:'draft',demo:false,log:[{q:'使用'+methods[i],a:'已创建独立任务，保留旧稿。'}],text:''}
    if(picURL)pic(p=>({...p,[x.id]:picURL}));add(x);Z('diff')
  }
  const chooseFile=(kind='all')=>{fileMode.current=kind;file.current.accept=kind==='image'?'image/jpeg,image/png,image/webp':kind==='ref'?'.dxf,.csv,.tsv,.txt,.xlsx,.json,.pdf':'.jpg,.jpeg,.png,.webp,.csv,.tsv,.txt,.json,.xlsx,.pdf,.dxf';file.current.click()}
@@ -145,7 +146,7 @@ function Workbench(){
    if(kind==='review')saveFile(referenceTemplate(v.values),name+'_袖山.csv','text/csv')
    if(kind==='versions')saveFile('\ufeff版本,底宽mm,高度mm,弧长mm,均差mm,达标数,候选数,保留,说明\r\n'+t.versions.map((r,i)=>[fmt(i),...r.values.map(x=>round(x,4)),round(mae(r.values,t.target),4),hits(r.values,t.target),r.tried,r.kept?'是':'否','"'+r.reason.replaceAll('"','""')+'"'].join(',')).join('\r\n'),name+'_逐版.csv','text/csv')
    if(kind==='sizes')saveFile(template(t.inputs),name+'_成衣尺寸.csv','text/csv')
-   if(kind==='json')saveFile(JSON.stringify({style:t.sid,method:methods[t.model],units:'mm',inputsCM:t.inputs,refMM:t.target,output:b.parts,versions:t.versions,active:t.active,reviewOnly:true}),name+'.json','application/json')
+   if(kind==='json')saveFile(JSON.stringify({style:t.sid,method:methods[t.model],units:'mm',inputsCM:t.inputs,refMM:t.target,output:b.parts,workLog:t.logsByVersion||{},versions:t.versions,active:t.active,reviewOnly:true}),name+'.json','application/json')
    close();msg('已生成下载文件')
   }catch(e){close();error(e)}
  }
@@ -229,10 +230,10 @@ function Workbench(){
  <div className="summary row"><div className="flex metrics"><div><small>袖山均差 · mm</small><strong>{compare&&selected!==-2&&<><del>{round(aError)}</del><ArrowRight size={14}/></>}<span className={errorNow<aError?'green':''}>{round(errorNow)}</span></strong></div><div><small>±5 mm 内</small><strong>{compare&&selected!==-2&&<><del>{hits(base.values,t.target)}</del><ArrowRight size={14}/></>}{hits(v.values,t.target)} / 3</strong></div><div><small>参照来源</small><button className="source" disabled={!!busy} onClick={changeCurrentRef}><span>{t.refSource}</span><PencilLine/></button></div></div>
  <button className="secondary" onClick={()=>{alert('');M('rules')}} disabled={!!busy}><BookMarked/>检验复用</button></div>
  <div className="inspector"><div className="row">
- <div className="insTabs">{[['diff','尺寸偏差'],['ecx','进化记录'],['cap','袖山曲线']].map(([k,x])=><button aria-pressed={tab===k} onClick={()=>T(k)} key={k}>{x}</button>)}</div>
+ <div className="insTabs">{[['diff','尺寸偏差'],['ecx','进化记录'],['cap','袖山曲线']].map(([k,x])=><button aria-pressed={tab===k} onClick={()=>T(k)} key={k}>{x}</button>)}<button disabled={!!busy} onClick={()=>M('timelog')}>工时返工{t.logsByVersion?.[t.active]&&<Check size={12}/>}</button></div>
  <button className="link" onClick={changeCurrentRef} disabled={!!busy}><Target/>版师复核</button></div>
  <div className="inspectBody" key={tab}>
- {tab==='diff'?<CompareTable one={prior} two={cur} t={t} showPart={()=>{I(b.sleeveIndex);if(mode==='single'&&compare)setMode('diff')}}/>:tab==='cap'?<><CapChart one={prior} two={cur} refLine={t.reference?t.reference.cap:b.ref}/><p className="note">橙色为基准，蓝色为当前稿{!t.reference||t.reference.cap?'，绿色为参照曲线':'。复核表仅含三项量值'}。</p></>:<>
+ {tab==='diff'?<CompareTable one={prior} two={cur} t={t} showPart={()=>{I(b.sleeveIndex);if(mode==='single'&&compare)setMode('diff')}}/>:tab==='cap'?<><CapChart one={prior} two={cur} refLine={t.reference?t.reference.cap:b.ref}/><p className="note">橙色为基准，蓝色为当前稿{!t.reference||t.reference.cap?'，绿色为参照曲线':'。复核表仅含三项量值'}。</p><ProfileTable versions={t.versions} reference={t.reference?t.reference.cap:b.ref} selected={t.active} target={t.target}/></>:<>
  <div className="row recHead"><b>{busy||'本单累计 '+t.versions.slice(1).reduce((n,x)=>n+x.tried,0)+' 个候选'}</b><button className="link" onClick={()=>M('bench')}>历史 77 轮 <ArrowUpRight/></button></div>
  {t.versions.map((x,i)=><button className={i===t.active?"record currentRecord":"record"} disabled={!!busy} key={i} onClick={()=>selectVersion(i)}><span>{fmt(i)}</span><b className={i&&x.kept?'green':''}>{i?x.kept?'保留':'沿用':'起点'}</b><span>{x.reason}{i>0?'。淘汰 '+x.rejected+' / '+x.tried:''}</span><strong>{round(mae(x.values,t.target))} mm</strong></button>)}
  </>}
@@ -243,7 +244,7 @@ function Workbench(){
  {toast&&!modal&&<div className="toast" role="status">{toast}</div>}
  <input type="file" hidden multiple ref={file} onChange={e=>{readFiles(Array.from(e.target.files),fileMode.current);e.target.value=''}}/>
  {drag&&<div className="drop" onDragLeave={()=>H(false)}><FileInput size={35}/>松开以导入文件</div>}
- {modal&&<Dialog key={modal} close={close} wide={['bench','rules','image','new'].includes(modal)} title={({new:'新建打版任务',image:'款式图',import:'导入资料',export:'导出纸样',ref:'版师复核',bench:'跨款验证与实验记录',rules:'ECX 进化经验库',pref:'工作台偏好',task:'管理任务',help:'改版指令',about:'输入、计算与验收范围',candidates:'五种方法对照'})[modal]}>
+ {modal&&<Dialog key={modal} close={close} wide={['bench','rules','image','new'].includes(modal)} title={({new:'新建打版任务',image:'款式图',import:'导入资料',export:'导出纸样',ref:'版师复核',bench:'跨款验证与实验记录',rules:'ECX 进化经验库',pref:'工作台偏好',task:'管理任务',timelog:'工时与返工记录',help:'改版指令',about:'输入、计算与验收范围',candidates:'五种方法对照'})[modal]}>
  {toast&&modal==='rules'&&<div className="notice files" role="status">{toast}</div>}
  {modal==='new'&&<><p className="note">选择与款式图最接近的原型。可以导入资料或直接调整尺寸。</p><div className="choices">{D.styles.map(st=><button key={st.id} onClick={()=>fresh(st)}><Flats style={st}/><b>{st.title} · {st.id}</b></button>)}</div><button className="quiet" onClick={()=>{let x=seed(s);add(x)}}><Play/>重新回放当前原型示例</button></>}
  {modal==='task'&&<form onSubmit={e=>{e.preventDefault();let title=new FormData(e.currentTarget).get('title').trim();if(title)update({title});close()}}><label>任务名称<input required maxLength={60} className="manage" name="title" defaultValue={t.title}/></label><div className="row"><button type="button" className="secondary" onClick={()=>{const x={...t,id:uid(),title:t.title+' · 副本'};if(picURL)pic(p=>({...p,[x.id]:picURL}));add(x)}}><Copy/>复制</button><button className="primary">保存</button></div><details><summary>删除任务</summary><p className="note">删除此任务和它的历史版本，保留已保存的经验。</p><button className="danger" type="button" onClick={()=>{let list=db.tasks.filter(x=>x!==t);if(!list.length)list=[blank(s)];store({...db,current:list[0].id,tasks:list});reset();if(!list[0].versions.length)Go('input')}}><Trash2/>确认删除此任务</button></details></form>}
@@ -252,6 +253,7 @@ function Workbench(){
  {modal==='export'&&<><p className="note">{s.id} · {fmt(t.active)} · {b.parts.length} 个版块。{dirty?'输入尚未重新生成，导出上次结果。':''}净样仅供审阅，未校验配缝、放码和面料。</p>{[['DXF','整款净样 DXF','封闭轮廓、内部线、独立袖山参考线'],['versions','版本对照 CSV','每轮三项尺寸、误差、候选和去留'],['sizes','本单尺寸表 CSV','可重新导入的成衣尺寸'],['review','当前袖山复核表 CSV','可修改后导入作为版师参照'],['json','纸样与计算记录 JSON','轮廓、量值和各轮结果']].map(([k,x,d])=><button className="fileRow" key={k} onClick={()=>exportDoc(k)}><FileDownIcon/><span><b>{x}</b><small>{d}</small></span><Download/></button>)}</>}
  {modal==='ref'&&<Review t={t} truth={b.truth} upload={()=>chooseFile('ref')} clear={()=>changeRef(null)} apply={changeRef}/>}
  {modal==='rules'&&<Rules t={t} rules={rules} put={rules=>store(d=>({...d,rules}))} notify={msg} repeat={r=>{let x={...blank(getStyle(r.sid),r.name+' · 试用'),m:r.m};try{add(first(x,rules,'套用已启用的同款经验'));msg('新任务已独立生成')}catch(e){close();error(e)}}}/>}
+ {modal==='timelog'&&<TimeLog t={t} update={update} close={close}/>}
  {modal==='bench'&&<Bench/>}
  {modal==='candidates'&&<Candidates t={t} select={candidate}/>}
  {modal==='help'&&<><p className="note">本机按明确的部位、数值和单位解析指令。选择后可以编辑，再点击发送。</p>{['袖长缩短 2 cm','胸围增加 2 cm，肩宽增加 1 cm','衣长改为 '+round(+t.form.length+1,1)+' cm','并排对比','运行自进化','导出纸样'].map(x=><button className="cmd" key={x} onClick={()=>{update({text:x});close()}}>{x}<ArrowUpRight/></button>)}</>}

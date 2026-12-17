@@ -124,3 +124,14 @@ aside{transition:visibility .2s,opacity .17s,transform .22s}
 }
 .record.currentRecord{background:#f1f6ff;color:#154799}
 @media(max-width:389px){.dialogBody th,.dialogBody td{font-size:10px;padding:5px 2px}.dialogBody table:not(:has(th:nth-child(5))) :is(th,td):first-child{width:30%}}
+.timegrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:center;gap:9px;margin-top:15px;font-size:13px}
+.timegrid input,.timegrid select{border-radius:8px;border:1px solid #d6dfe9;padding:9px;width:100%;background:white}
+.timegrid small{font-size:11px;color:var(--muted);margin-left:4px}
+.timeSummary{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding:13px;border-radius:9px;background:#f4f7fb;gap:8px}
+.timeSummary b{display:block;margin-top:4px;font-size:13px;color:#244778}
+.focusRow{background:#f1f6ff;color:var(--blue);font-weight:550}
+.inspector:has(.capChart) .inspectBody{max-height:none}
+.profiles{margin-top:9px;max-height:280px}
+.profiles th{position:sticky;top:0}
+@media(max-width:600px){.insTabs{gap:12px}.timegrid{gap:6px;font-size:12px}.timegrid input,.timegrid select{padding:8px 5px}.timegrid small{display:block;margin:0}.timeSummary{padding:10px}.timeSummary b{font-size:12px}.timeSummary small{font-size:11px}}
+@media(max-width:370px){.insTabs{gap:8px}.insTabs button,.inspector .link{font-size:11px}.inspector .link svg.lucide{display:none}}

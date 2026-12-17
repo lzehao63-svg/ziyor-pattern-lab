@@ -1,6 +1,6 @@
 # ZiYor AI 制版工作台
 
-[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=23#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
+[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=24#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
 
 公开示例，无需登录。文件在浏览器中解析。请用独立浏览器配置处理敏感资料，任务名称、文件名、尺寸、参照和经验会保存在本机当前站点。图片只在当前页面保留。清除站点数据会删除未导出的历史记录。
 
@@ -12,6 +12,8 @@
 4. 打开五种方法，对照同一输入的袖山底宽、高和弧长。归一均值、岭回归使用公开数据的训练折系数计算。其余三种方法从封存的留出预测出发，按当前袖窿总长联动。整款其余部分采用参数化原型。
 5. 在版师复核里输入三个净尺寸，或导入复核表、带开放折线的毫米制 DXF。只读取 ZIYOR_CAP 或 SLEEVE_CAP 图层。没有人工参照时，示例使用开源原型，改尺后使用联动模板。
 6. 运行 ECX，从首稿开始逐轮比较候选。保留均差降低且最大偏差不增的轮廓。查看进化记录、切换 V1 至 V5。点击检验复用，在另外 8 个人台上比较全量、限幅和相似轮廓规则。通过后可以保存、试用或停用。同款同方法的新单还会再校验。所有运算在浏览器中完成，支持离线复核，未接云端训练服务。
+
+7. 在袖山曲线中比较每轮的 65 个等弧点。在工时返工中按版本记录两种流程的工时、返工次数和首样验收结果，可导出 CSV。未测项目保持空白。
 
 ## 评估范围
 
