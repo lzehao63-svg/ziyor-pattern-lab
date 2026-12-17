@@ -16,3 +16,7 @@
 训练还使用 [GarmentCode](https://github.com/maria-korosteleva/GarmentCode) 和 [OpenPattern](https://github.com/fmetivier/OpenPattern) 程序生成的纸样。复测从 [GarmentCodeData v2](https://doi.org/10.3929/ethz-b-000690432) 的 [Parquet 镜像](https://huggingface.co/datasets/chibifire/datasource-garmentcodedata-v2-parquet) 中读取 384 份规格，核对文件指纹，展开右袖后得到 147 个可比样本。该数据集由 Maria Korosteleva 等发布，ETH Zurich，2024，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。它和训练集中的 GarmentCode 同源。
 
 这里只发布静态查看器、开源示例和汇总结果。公开页不包含客户图纸、款号、照片、实测尺寸明细或内部文件。
+
+## 追加复测
+
+在 [Dataset of 3D Garments with Sewing Patterns](https://doi.org/10.5281/zenodo.5267549) 的 tee_2300.zip 中按目录顺序取 27 份 T 恤规格，逐项核对校验值并展开右袖。作者 Maria Korosteleva、Sung-Hee Lee，KAIST，2021，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。保持三来源模型不变，弧长命中 27 / 27，底宽与高度各 0 / 27。模板的缝合规则满足等弧长约束。独立文件不等于独立款式，未与其他来源合并计算。
