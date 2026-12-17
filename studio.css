@@ -135,3 +135,28 @@ aside{transition:visibility .2s,opacity .17s,transform .22s}
 .profiles th{position:sticky;top:0}
 @media(max-width:600px){.insTabs{gap:12px}.timegrid{gap:6px;font-size:12px}.timegrid input,.timegrid select{padding:8px 5px}.timegrid small{display:block;margin:0}.timeSummary{padding:10px}.timeSummary b{font-size:12px}.timeSummary small{font-size:11px}}
 @media(max-width:370px){.insTabs{gap:8px}.insTabs button,.inspector .link{font-size:11px}.inspector .link svg.lucide{display:none}}
+.exrow b,.exrow small{display:block;overflow-wrap:anywhere}
+.exrow small{margin-top:4px}
+.exrow .flex{flex:none}.exrow{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.exline{padding:13px 0}.exline small{overflow-wrap:anywhere}
+.exselect{position:relative;max-width:58%}
+.exselect select{width:100%;font-weight:600;border:0;border-radius:7px;appearance:none;padding:7px 26px 7px 8px;background:#f1f5fb;font-size:13px;text-overflow:ellipsis}
+.exselect svg{position:absolute;top:8px;right:5px;pointer-events:none}
+.edboard{display:flex;height:clamp(156px,27dvh,280px);border:1px solid #dfe7f2;border-radius:11px;background:#f7faff radial-gradient(#d7e1ef .85px,transparent .9px);background-size:17px 17px}
+.edboard svg{width:100%;height:100%;padding:5px 12px}.edboard path{vector-effect:non-scaling-stroke;stroke-linejoin:round;animation:fadein .2s ease}
+.excaption{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:10px 0;font-size:13px;color:#526583}
+.excaption span:first-child{font-size:12px;color:var(--muted);margin-right:auto}
+.excaption b,.excaption:has(b) svg{color:var(--blue)}.excaption:has(b) .exold{color:#af621b}
+.exfields{display:grid;grid-template-columns:1fr 1fr auto;gap:11px;align-items:end;padding:7px 0}
+.exfields input{display:block;width:100%;height:36px;font-size:15px;padding:0 9px;color:#172236;border-radius:8px;background:white;border:1px solid #d4dde9;margin-top:5px}
+.exfields label{font-size:12px;color:#536379}.exfields .primary{height:36px}
+.exfoot{border-top:1px solid var(--line);padding-top:14px}
+.exchange .note{font-size:12px}.exchange .error{margin:6px 0}.exrow,.exfields,.excaption,.exfoot{animation:arrive .19s ease}
+@media(max-width:610px){
+ .exrow .flex{flex-wrap:wrap}.exline{padding:10px 0}.exselect{max-width:100%}.excaption span:first-child{width:100%}.excaption{gap:5px}
+ .exfields{gap:6px}.exfields input{padding:5px}.exfields .primary,.exfoot .flex button{padding:5px 7px;font-size:12px}
+ .exfoot .flex{gap:6px}.exfoot .flex svg.lucide,.exfields svg.lucide,.outputHead .pieceTool svg.lucide{display:none}.outputHead .flex:last-child button{padding:5px 7px}
+}
+@media(max-width:400px){.outputHead .flex:last-child button{padding:5px 6px;gap:3px}.outputHead .flex:last-child button svg.lucide{display:none}.outputHead h2{font-size:14px;margin:0}.outputHead .flex:last-child{gap:4px}.outputHead{gap:4px;padding-inline:10px}}
+@media(max-width:349px){.outputHead .flex:last-child button{font-size:11px;padding-inline:4px}.exfields label{font-size:11px}.exfoot{gap:2px}.exfoot .quiet svg{display:none}}
+@media(max-width:610px){dialog:has(.exchange){max-height:95dvh}.edboard{height:clamp(112px,19dvh,190px)}.exchange .notice{font-size:11px;margin:5px 0;padding:6px 8px}.exchange .note{font-size:11px;margin:6px 0}.exfoot{padding-top:8px}}

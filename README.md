@@ -1,6 +1,6 @@
 # ZiYor AI 制版工作台
 
-[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=24#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
+[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=26#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
 
 公开示例，无需登录。文件在浏览器中解析。请用独立浏览器配置处理敏感资料，任务名称、文件名、尺寸、参照和经验会保存在本机当前站点。图片只在当前页面保留。清除站点数据会删除未导出的历史记录。
 
@@ -15,6 +15,14 @@
 
 7. 在袖山曲线中比较每轮的 65 个等弧点。在工时返工中按版本记录两种流程的工时、返工次数和首样验收结果，可导出 CSV。未测项目保持空白。
 
+## 试改和回读 DXF
+
+1. 生成后，在导出菜单选「服装分片 DXF」。每个版片有独立图块和引用，使用毫米、基础码 BASE。另有通用 CAD 整款净样可选。
+2. 打开「DXF 试改」选片，输入横、纵增量并应用。对照原稿与新稿，另存 DXF 后点「回读核对」选择实际下载的副本。也可以打开其他分片文件，先核实净线、外围和图面单位。
+3. 试改固定左上，在单片中段拉伸，按点位移动内部线和标记，其他图块逐字节核查。单次每方向最多为原尺寸的 15% 且不超过 100 mm。尺寸变化不会自动改动相邻版片。更换版片或关闭前请保存副本。
+4. 仅读取 15 MB 以内的 R12 文本分片子集，要求 1 层闭合折线轮廓。另有 14 层闭合净线时按净线量取。仅标 METRIC 的文件暂按毫米，务必另核比例。重名块只读。暂不处理圆弧、多重引用、缩放旋转、放码表和非折线曲线。
+5. 生成文件按 AAMA 常用分片方式试导，只有单层净样，无附加缝份。刀口仅作内线示意。回读逐项比对片内图元、坐标、片名和标记，其他 CAD 若重新排序也可能提示差异。仍需在目标服装 CAD 上实测选片、修改、保存重开及配缝。
+
 ## 评估范围
 
 - 当前只校正袖山三项。首屏为有参照的定向回放。样板无缝份，未验证配缝、面料、放码及工艺。尚不能直接裁剪。
@@ -24,7 +32,7 @@
 
 ## 本地复现
 
-仓库已包含构建产物。用静态服务器提供整个目录即可。修改源码后用 pnpm install 和 pnpm build 重新构建。用 node engine-test.mjs 运行公开几何回归。组件许可见 [UI-LICENSES](UI-LICENSES.txt)，按需加载的 PDF.js 见 [来源说明](vendor/PDFJS-NOTICE.txt) 与 [许可](vendor/PDFJS-LICENSE.txt)。
+仓库已包含构建产物。用静态服务器提供整个目录即可。修改源码后用 pnpm install 和 pnpm build 重新构建。用 node engine-test.mjs 运行公开几何回归。用 node exchange-test.mjs 检查 19 片逐片试改和回读。组件许可见 [UI-LICENSES](UI-LICENSES.txt)，按需加载的 PDF.js 见 [来源说明](vendor/PDFJS-NOTICE.txt) 与 [许可](vendor/PDFJS-LICENSE.txt)。
 
 ## 数据出处
 

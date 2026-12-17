@@ -1,3 +1,5 @@
+import {ExchangePanel} from './ExchangePanel.jsx'
+import {apparel,readApparel} from './exchange.js'
 import {ProfileTable,TimeLog} from './inspection.jsx'
 import {useState as use,useEffect,useRef,useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -142,6 +144,11 @@ function Workbench(){
  const exportDoc=kind=>{
   try{
    const name=s.id+'_'+fmt(t.active)
+   if(kind==='exchange'){
+    const draft=apparel(b.parts,name)
+    readApparel(draft)
+    saveFile(draft,name+'_AAMA.dxf','application/dxf')
+   }
    if(kind==='DXF')saveFile(dxf(b.parts,b.cap),name+'.dxf','application/dxf')
    if(kind==='review')saveFile(referenceTemplate(v.values),name+'_袖山.csv','text/csv')
    if(kind==='versions')saveFile('\ufeff版本,底宽mm,高度mm,弧长mm,均差mm,达标数,候选数,保留,说明\r\n'+t.versions.map((r,i)=>[fmt(i),...r.values.map(x=>round(x,4)),round(mae(r.values,t.target),4),hits(r.values,t.target),r.tried,r.kept?'是':'否','"'+r.reason.replaceAll('"','""')+'"'].join(',')).join('\r\n'),name+'_逐版.csv','text/csv')
@@ -207,7 +214,7 @@ function Workbench(){
  {dirty&&<p className="warn tiny">输入已更改。右侧仍是上次生成的纸样，重新生成后保留原任务。</p>}
  {ready&&<div className="conversation"><div className="row"><h3><span className="okdot"><Check size={12}/></span>打版输出</h3><button className="link" disabled={!!busy} onClick={()=>M('export')}><FileBox/>查看文件</button></div>
  <p>已生成 {b.parts.length} 个版块。{delta?delta+'。橙线为改尺前首稿。':selected===-2?'橙线为参照袖山，蓝线为生成稿。':compare?'袖山三项均差从 '+round(aError)+' 变为 '+round(errorNow)+' mm。':'建议先核对袖山，再确认版型。'}</p>
- <div className="resultFile"><button onClick={()=>{focusResult();setMode('single')}}><FileText/>{t.sid}_{fmt(t.active)}.dxf</button><Icon label="下载当前 DXF" disabled={!!busy} onClick={()=>exportDoc('DXF')}><Download/></Icon></div></div>}
+ <div className="resultFile"><button onClick={()=>M('exchange')} disabled={!!busy}><FileText/>{t.caseID||t.sid}_{fmt(t.active)}_AAMA.dxf</button><Icon label="下载当前 DXF" disabled={!!busy} onClick={()=>exportDoc('exchange')}><Download/></Icon></div></div>}
  {t.warning&&<p className="warn tiny">{t.warning}</p>}
  {t.log.slice(-8).map(({q,a},i)=><div key={i} className="turn"><div>{q}</div><p>{a}</p></div>)}
  </div>
@@ -219,7 +226,7 @@ function Workbench(){
  <section className="result" hidden={!showCanvas}>
  {!ready?<div className="emptyIntro"><Flats style={s}/><h2>还没生成纸样</h2><p>填写成衣尺寸，或导入一份单码尺寸表。</p><button className="primary" disabled={!!busy} onClick={()=>generate()}>按当前尺寸生成</button></div>:<>
  <div className="row outputHead"><div className="flex"><h2>纸样对比</h2><span className="subtle">{s.id} · 净样</span></div>
- <div className="flex"><button className="secondary" disabled={!canRevise} onClick={()=>M('candidates')}><Combine/>五种方法</button>
+ <div className="flex"><button className="secondary pieceTool" disabled={!!busy||!!dirty} onClick={()=>M('exchange')}><PencilLine/>DXF 试改</button><button className="secondary" disabled={!canRevise} onClick={()=>M('candidates')}><Combine/>五种方法</button>
  <button className="primary" disabled={!!busy&&!busy.startsWith('复核')||!!dirty} onClick={()=>busy?stop.current=true:evolveNow()}>{busy.startsWith('复核')?<><Square/>停止</>:<><Play/>{'运行 ECX 自进化'}</>}</button></div></div>
  {dirty&&<div className="dirty">输入已更改，图中仍为上次生成结果</div>}
  {selected===-1&&<div className="changeLine">{delta||methods[t.previous.model]+' → '+methods[t.model]}<span>同一参照复核</span></div>}
@@ -244,15 +251,16 @@ function Workbench(){
  {toast&&!modal&&<div className="toast" role="status">{toast}</div>}
  <input type="file" hidden multiple ref={file} onChange={e=>{readFiles(Array.from(e.target.files),fileMode.current);e.target.value=''}}/>
  {drag&&<div className="drop" onDragLeave={()=>H(false)}><FileInput size={35}/>松开以导入文件</div>}
- {modal&&<Dialog key={modal} close={close} wide={['bench','rules','image','new'].includes(modal)} title={({new:'新建打版任务',image:'款式图',import:'导入资料',export:'导出纸样',ref:'版师复核',bench:'跨款验证与实验记录',rules:'ECX 进化经验库',pref:'工作台偏好',task:'管理任务',timelog:'工时与返工记录',help:'改版指令',about:'输入、计算与验收范围',candidates:'五种方法对照'})[modal]}>
+ {modal&&<Dialog key={modal} close={close} wide={['bench','rules','image','new'].includes(modal)||modal==='exchange'} title={({new:'新建打版任务',image:'款式图',import:'导入资料',export:'导出纸样',ref:'版师复核',bench:'跨款验证与实验记录',rules:'ECX 进化经验库',pref:'工作台偏好',task:'管理任务',timelog:'工时与返工记录',exchange:'分片 DXF 试改与回读',help:'改版指令',about:'输入、计算与验收范围',candidates:'五种方法对照'})[modal]}>
  {toast&&modal==='rules'&&<div className="notice files" role="status">{toast}</div>}
  {modal==='new'&&<><p className="note">选择与款式图最接近的原型。可以导入资料或直接调整尺寸。</p><div className="choices">{D.styles.map(st=><button key={st.id} onClick={()=>fresh(st)}><Flats style={st}/><b>{st.title} · {st.id}</b></button>)}</div><button className="quiet" onClick={()=>{let x=seed(s);add(x)}}><Play/>重新回放当前原型示例</button></>}
  {modal==='task'&&<form onSubmit={e=>{e.preventDefault();let title=new FormData(e.currentTarget).get('title').trim();if(title)update({title});close()}}><label>任务名称<input required maxLength={60} className="manage" name="title" defaultValue={t.title}/></label><div className="row"><button type="button" className="secondary" onClick={()=>{const x={...t,id:uid(),title:t.title+' · 副本'};if(picURL)pic(p=>({...p,[x.id]:picURL}));add(x)}}><Copy/>复制</button><button className="primary">保存</button></div><details><summary>删除任务</summary><p className="note">删除此任务和它的历史版本，保留已保存的经验。</p><button className="danger" type="button" onClick={()=>{let list=db.tasks.filter(x=>x!==t);if(!list.length)list=[blank(s)];store({...db,current:list[0].id,tasks:list});reset();if(!list[0].versions.length)Go('input')}}><Trash2/>确认删除此任务</button></details></form>}
- {modal==='import'&&<><button className="importBox" onClick={()=>chooseFile()}><Upload/><b>选择文件或拖到这里</b><span>资料只在当前浏览器中处理</span></button><h3>款式图</h3><p className="note">JPG、PNG、WebP，供目视参考。请手选原型，刷新后需重选图片。</p><h3>成衣尺寸</h3><p className="note">单码 Excel、CSV、TSV、TXT、JSON 或带文字层的 PDF。支持胸围、衣长、袖长和全肩宽，厘米或毫米。</p><button className="link" onClick={()=>saveFile(template(t.form),'成衣尺寸.csv','text/csv')}><Download/>下载尺寸表示例</button><h3>版师参照</h3><p className="note">带三项袖山尺寸的复核表，或带 ZIYOR_CAP / SLEEVE_CAP 开放折线的毫米制 DXF。只读取指定图层。</p><button className="link" onClick={()=>saveFile(referenceTemplate(t.target||s.truth),'袖山复核.csv','text/csv')}><Download/>下载复核表示例</button><p className="note">每类一份。图片、PDF、DXF、XLSX 各限 15 MB，其余 2 MB。</p></>}
+ {modal==='import'&&<><button className="importBox" onClick={()=>chooseFile()}><Upload/><b>选择文件或拖到这里</b><span>资料只在当前浏览器中处理</span></button><h3>款式图</h3><p className="note">JPG、PNG、WebP，供目视参考。请手选原型，刷新后需重选图片。</p><h3>成衣尺寸</h3><p className="note">单码 Excel、CSV、TSV、TXT、JSON 或带文字层的 PDF。支持胸围、衣长、袖长和全肩宽，厘米或毫米。</p><button className="link" onClick={()=>saveFile(template(t.form),'成衣尺寸.csv','text/csv')}><Download/>下载尺寸表示例</button><h3>版师参照</h3><p className="note">带三项袖山尺寸的复核表，或带 ZIYOR_CAP / SLEEVE_CAP 开放折线的毫米制 DXF。只读取指定图层。试改整份分片文件请从「DXF 试改」打开。</p><button className="link" onClick={()=>saveFile(referenceTemplate(t.target||s.truth),'袖山复核.csv','text/csv')}><Download/>下载复核表示例</button><p className="note">每类一份。图片、PDF、DXF、XLSX 各限 15 MB，其余 2 MB。</p></>}
  {modal==='image'&&<><img className="bigPicture" src={picURL} alt="款式附件"/><div className="row"><button className="secondary" onClick={()=>{pic({...picture,[t.id]:null});close()}}>移除图片</button><button className="primary" onClick={()=>chooseFile('image')}>替换</button></div></>}
- {modal==='export'&&<><p className="note">{s.id} · {fmt(t.active)} · {b.parts.length} 个版块。{dirty?'输入尚未重新生成，导出上次结果。':''}净样仅供审阅，未校验配缝、放码和面料。</p>{[['DXF','整款净样 DXF','封闭轮廓、内部线、独立袖山参考线'],['versions','版本对照 CSV','每轮三项尺寸、误差、候选和去留'],['sizes','本单尺寸表 CSV','可重新导入的成衣尺寸'],['review','当前袖山复核表 CSV','可修改后导入作为版师参照'],['json','纸样与计算记录 JSON','轮廓、量值和各轮结果']].map(([k,x,d])=><button className="fileRow" key={k} onClick={()=>exportDoc(k)}><FileDownIcon/><span><b>{x}</b><small>{d}</small></span><Download/></button>)}</>}
+ {modal==='export'&&<><p className="note">{s.id} · {fmt(t.active)} · {b.parts.length} 个版块。{dirty?'输入尚未重新生成，导出上次结果。':''}净样仅供审阅，未校验配缝、放码和面料。</p>{[['exchange','服装分片 DXF · AAMA 试导','每片独立图块，单码净样，无缝份和放码表'],['DXF','整款净样 DXF','通用 CAD 可编辑折线，含独立袖山参考线'],['versions','版本对照 CSV','每轮三项尺寸、误差、候选和去留'],['sizes','本单尺寸表 CSV','可重新导入的成衣尺寸'],['review','当前袖山复核表 CSV','可修改后导入作为版师参照'],['json','纸样与计算记录 JSON','轮廓、量值和各轮结果']].map(([k,x,d])=><button className="fileRow" key={k} onClick={()=>exportDoc(k)}><FileDownIcon/><span><b>{x}</b><small>{d}</small></span><Download/></button>)}</>}
  {modal==='ref'&&<Review t={t} truth={b.truth} upload={()=>chooseFile('ref')} clear={()=>changeRef(null)} apply={changeRef}/>}
  {modal==='rules'&&<Rules t={t} rules={rules} put={rules=>store(d=>({...d,rules}))} notify={msg} repeat={r=>{let x={...blank(getStyle(r.sid),r.name+' · 试用'),m:r.m};try{add(first(x,rules,'套用已启用的同款经验'));msg('新任务已独立生成')}catch(e){close();error(e)}}}/>}
+ {modal==='exchange'&&<ExchangePanel parts={b.parts} fileName={(t.caseID||s.id)+'_'+fmt(t.active)}/>}
  {modal==='timelog'&&<TimeLog t={t} update={update} close={close}/>}
  {modal==='bench'&&<Bench/>}
  {modal==='candidates'&&<Candidates t={t} select={candidate}/>}
