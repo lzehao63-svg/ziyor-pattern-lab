@@ -192,6 +192,7 @@ function Workbench(){
  <div className="navScroll"><div className="sectionTitle">工作区</div>
  <button className="navitem" disabled={!!busy} onClick={()=>M('new')}><FolderOpen/>款式库 <em>4</em></button>
  <button className="navitem" disabled={!!busy} onClick={()=>{alert('');M('rules')}}><BookMarked/>进化经验库 <em>{rules.length}</em></button>
+ <a className="navitem wholeLaunch" href="./linked.html"><SlidersHorizontal/>联动制版 <em>整款 DXF</em></a>
  <a className="navitem wholeLaunch" href="#whole"><Layers/>整款进化 <em>逐轮对照</em></a>
  <button className="navitem" onClick={()=>M('bench')}><FlaskConical/>跨款验证 <em>袖山 77 轮</em></button>
  <div className="sectionTitle row"><span>打版任务</span><Icon label="添加打版任务" disabled={!!busy} onClick={()=>M('new')}><Plus/></Icon></div>

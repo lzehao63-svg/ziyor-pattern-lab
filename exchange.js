@@ -32,10 +32,16 @@ export function apparel(parts,style='PATTERN',size='BASE'){
  }
  ok(parts.length>0,'缺少可输出的裁片')
  const sz=clean(size,8)||'BASE'
- a(999,'ANSI/AAMA',0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,9,'$MEASUREMENT',70,1,0,'ENDSEC')
+ // Keep all local coordinates intact. Collect model-space limits while
+ // writing the blocks, including auxiliary lines and room for text.
+ let minX=0,maxX=0,minY=-55,maxY=0
+ function include(x,y,pad=0){
+   minX=Math.min(minX,x);maxX=Math.max(maxX,x+pad)
+   minY=Math.min(minY,y);maxY=Math.max(maxY,y)
+ }
  const ls=[0,1,2,3,6,7,8]
- a(0,'SECTION',2,'TABLES',0,'TABLE',2,'LAYER',70,ls.length)
- for(const n of ls)a(0,'LAYER',2,n,70,0,62,({1:5,2:6,3:8,6:2,7:3,8:4})[n]||7,6,'CONTINUOUS')
+ a(0,'TABLE',2,'LAYER',70,ls.length)
+ for(const n of ls)a(0,'LAYER',2,n,70,0,62,({1:7,2:6,3:8,6:2,7:3,8:4})[n]||7,6,'CONTINUOUS')
  a(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'BLOCKS')
  let x=0,y=0,row=0
  parts.forEach((p,i)=>{
@@ -44,6 +50,9 @@ export function apparel(parts,style='PATTERN',size='BASE'){
    const space=Math.max(185,box.w+65)
    if(x&&x+space>2100){x=0;y+=row;row=0}
    names.push([key,[x-box.l,y-box.b]])
+   const [ox,oy]=names.at(-1)[1]
+   const region=bounds([...ps,...(p.marks||[]).flat()])
+   include(ox+region.l,oy+region.b);include(ox+region.r,oy+region.t)
    a(0,'BLOCK',8,1,2,key,70,0,10,0,20,0,30,0,3,key)
    poly(ps,1,true)
    ps.forEach((q,k)=>{
@@ -63,15 +72,39 @@ export function apparel(parts,style='PATTERN',size='BASE'){
    }
    const notes=['Piece Name: '+name,'Size: '+sz,'Annotation: NET ONLY'+(p.on_fold?' ON FOLD':'')+(!p.qty?' VERIFY QTY':''),'Category: '+i]
    if(Number.isInteger(p.qty)&&p.qty>0)notes.push('Quantity: '+p.qty)
-   notes.forEach((s,k)=>label(s,box.l+3,box.b+box.h/2-10+5*k))
+   notes.forEach((s,k)=>{
+    const tx=box.l+3,ty=box.b+box.h/2-10+5*k
+    include(ox+tx,oy+ty-6,s.length*4.5);include(ox+tx,oy+ty+2)
+    label(s,tx,ty)
+   })
    a(0,'ENDBLK',8,1)
    x+=space;row=Math.max(row,box.h+95)
  })
  a(0,'ENDSEC',0,'SECTION',2,'ENTITIES')
- names.forEach(([key,p])=>{a(0,'INSERT',8,1,2,key);xy(p)})
- ;['STYLE NAME: '+(clean(style,28)||'PATTERN'),'SAMPLE SIZE: '+sz,'UNITS: METRIC','AUTHOR: ZiYor','NET ONLY - NO SEAM ALLOWANCE - REVIEW ONLY'].forEach((s,j)=>label(s,0,-45+7*j))
+ // World Y is up. Lift the complete layout in one operation, without
+ // mirroring any block or changing the placement of individual parts.
+ const dx=60-minX,dy=100+maxY
+ names.forEach(([key,[u,v]])=>{a(0,'INSERT',8,1,2,key);xy([u+dx,v-dy])})
+ ;['STYLE NAME: '+(clean(style,28)||'PATTERN'),'SAMPLE SIZE: '+sz,'UNITS: METRIC','AUTHOR: ZiYor','NET ONLY - NO SEAM ALLOWANCE - REVIEW ONLY'].forEach((s,j)=>label(s,dx,-dy-45+7*j))
  a(0,'ENDSEC',0,'EOF')
- return out.join('\r\n')+'\r\n'
+ // R12 model-space limits and the active top view. Keep the UCS icon
+ // in the lower-left viewport corner instead of covering the first piece.
+ const w=Math.ceil(dx+Math.max(210,maxX)),h=Math.ceil(dy-minY)
+ const aspect=1.34,view=fixed(Math.max(h+72,(w+72)/aspect)*1.055)
+ const cx=w/2,cy=h/2
+ const head=[999,'ANSI/AAMA',0,'SECTION',2,'HEADER',
+  9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,9,'$MEASUREMENT',70,1,
+  9,'$INSBASE',10,0,20,0,30,0,
+  9,'$EXTMIN',10,0,20,0,30,0,9,'$EXTMAX',10,w,20,h,30,0,
+  9,'$LIMMIN',10,0,20,0,9,'$LIMMAX',10,w,20,h,
+  9,'$VIEWCTR',10,cx,20,cy,9,'$VIEWSIZE',40,view,9,'$UCSICON',70,1,
+  0,'ENDSEC',0,'SECTION',2,'TABLES',
+  0,'TABLE',2,'VPORT',70,1,0,'VPORT',2,'*ACTIVE',70,0,
+  10,0,20,0,11,1,21,1,12,cx,22,cy,13,0,23,0,
+  14,0.5,24,0.5,15,10,25,10,16,0,26,0,36,1,
+  17,0,27,0,37,0,40,view,41,aspect,42,50,43,0,44,0,50,0,51,0,
+  71,0,72,1000,73,1,74,1,75,0,76,0,77,0,78,0,0,'ENDTAB']
+ return head.concat(out).join('\r\n')+'\r\n'
 }
 
 // Keep the original file as bytes. Change only specific coordinate values in

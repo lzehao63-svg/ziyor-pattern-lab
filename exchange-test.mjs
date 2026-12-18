@@ -8,6 +8,20 @@ for(const s of styles){
  const pieces=s.sets['开源纸样']
  const raw=apparel(pieces,s.id)
  const doc=readApparel(raw)
+ const head=raw.split('0\r\nVPORT\r\n2\r\n*ACTIVE\r\n')[1].split('0\r\nENDTAB')[0]
+ const val=n=>Number(head.split('\r\n'+n+'\r\n')[1].split('\r\n')[0])
+ const h=val(40),w=h*val(41)
+ assert.equal(val(74),1)
+ const ext=raw.split('$EXTMAX\r\n')[1].split('\r\n9\r\n')[0].split('\r\n')
+ assert(val(12)-w/2<=0 && val(22)-h/2<=0)
+ assert(val(12)+w/2>=Number(ext[1]) && val(22)+h/2>=Number(ext[3]))
+ const inserts=raw.split('0\r\nINSERT\r\n').slice(1)
+ assert.equal(inserts.length,doc.parts.length)
+ for(const [j,p]of doc.parts.entries()){
+  const pairs=inserts[j].split('\r\n')
+  const ox=+pairs[5],oy=+pairs[7]
+  for(const {p:[x,y]}of p.coordinates)assert(x+ox>=0&&y+oy>=0&&x+ox<=Number(ext[1])&&y+oy<=Number(ext[3]))
+ }
  assert.equal(doc.parts.length,pieces.length)
  assert(!doc.repeated&&!doc.assumed)
  for(const piece of doc.parts){

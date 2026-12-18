@@ -17,7 +17,7 @@ function csv(name,rows){
 }
 const refTitle=mode=>mode==='open'?'开源原版':'工厂原版'
 async function loadReport(){
- const content=window.__wholePack||await fetch('./whole-data.json?v=32').then(r=>{if(!r.ok)throw Error('数据请求失败');return r.json()})
+ const content=window.__wholePack||await fetch('./whole-data.json?v=34').then(r=>{if(!r.ok)throw Error('数据请求失败');return r.json()})
  const bytes=Uint8Array.from(atob(content),c=>c.charCodeAt(0))
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
  return new Response(stream).json()
@@ -329,7 +329,7 @@ export function WholePage(){
  return <div className="wbRoot">
  <div className="wbNav"><div className="row"><div className="flex"><a href="#patterns"><ArrowLeft/>制版工作台</a><span>/</span><h2>整款进化</h2></div>
  <div className="flex wbTabs">{(window.__wholePack?['seams','vision','openvision','factory','structure','feedback','open']:['seams','openvision','vision','open','factory','structure','feedback']).map(k=><button key={k} aria-pressed={mode===k} onClick={()=>{if(!window.__wholePack){const url=new URL(location.href);url.searchParams.set('tab',k);history.replaceState(null,'',url)}M(k)}}>{titles[k]}{!window.__wholePack&&!['open','openvision'].includes(k)?'汇总':''}</button>)}</div>
- <strong>ZiYor</strong></div></div>
+ {window.__wholePack?<strong>ZiYor</strong>:<a href="./linked.html#history">联动实验</a>}</div></div>
  <div className="wbContent" key={mode}>{data?(mode==='openvision'?<VisualOpen db={data[mode]}/>:<Run db={data[mode]}/>):error?<p>记录未加载，请检查网络或使用新版浏览器。<button className="link" onClick={()=>location.reload()}>重新加载</button></p>:<p role="status">正在读取整款评测记录…</p>}</div>
  </div>
 }
