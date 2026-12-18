@@ -1,0 +1,59 @@
+FreeSewing 4.10.2 – whole-pattern benchmark attribution
+Source: https://freesewing.eu/designs/
+Project: https://codeberg.org/freesewing/freesewing
+License: https://github.com/freesewing/freesewing/blob/develop/LICENSE
+
+Locally generated from 22 open designs and synthetic measurement sets.
+Modifications include: sampling net seam outlines, mirroring single sleeves,
+conversion to local metric coordinates, translating panel names and labels,
+selection of shell and ribbing, and algorithmic generation of candidate shapes.
+The original contributors do not endorse this benchmark or its results.
+
+@freesewing/aaron 4.10.2 | Aaron A-shirt | Joost De Cock | https://freesewing.eu/docs/designs/aaron/
+@freesewing/bella 4.10.2 | Bella body block | Bella Incognito, Joost De Cock | https://freesewing.eu/docs/designs/bella/
+@freesewing/bent 4.10.2 | Bent body block | Joost De Cock | https://freesewing.eu/docs/designs/bent/
+@freesewing/breanna 4.10.2 | Breanna body block | Joost De Cock | https://freesewing.eu/docs/designs/breanna/
+@freesewing/brian 4.10.2 | Brian body block | Joost De Cock | https://freesewing.eu/docs/designs/brian/
+@freesewing/carlita 4.10.2 | Carlita coat | Anneke Caramin, Joost De Cock | https://freesewing.eu/docs/designs/carlita/
+@freesewing/carlton 4.10.2 | Carlton coat | Anneke Caramin, Joost De Cock | https://freesewing.eu/docs/designs/carlton/
+@freesewing/charlie 4.10.2 | Charlie chinos | Joost De Cock | https://freesewing.eu/docs/designs/charlie/
+@freesewing/diana 4.10.2 | Diana draped top | Erica Alcusa Sáez | https://freesewing.eu/docs/designs/diana/
+@freesewing/huey 4.10.2 | Huey hoodie | Joost De Cock | https://freesewing.eu/docs/designs/huey/
+@freesewing/hugo 4.10.2 | Hugo hoodie | Joost De Cock | https://freesewing.eu/docs/designs/hugo/
+@freesewing/jaeger 4.10.2 | Jaeger jacket | Joost De Cock | https://freesewing.eu/docs/designs/jaeger/
+@freesewing/jett 4.10.2 | Jett Jacket | Candle | https://freesewing.eu/docs/designs/jett/
+@freesewing/paco 4.10.2 | Paco pants | Joost De Cock | https://freesewing.eu/docs/designs/paco/
+@freesewing/shale 4.10.2 | Shale Shorts | Jonathan Haas | https://freesewing.eu/docs/designs/shale/
+@freesewing/simon 4.10.2 | Simon button-down shirt | Joost De Cock | https://freesewing.eu/docs/designs/simon/
+@freesewing/simone 4.10.2 | Simone button-down shirt | Joost De Cock | https://freesewing.eu/docs/designs/simone/
+@freesewing/sven 4.10.2 | Sven sweatshirt | Joost De Cock | https://freesewing.eu/docs/designs/sven/
+@freesewing/teagan 4.10.2 | Teagan T-shirt | Joost De Cock | https://freesewing.eu/docs/designs/teagan/
+@freesewing/titan 4.10.2 | Titan trouser block | Debra Bean, Joost De Cock | https://freesewing.eu/docs/designs/titan/
+@freesewing/waralee 4.10.2 | Waralee wrap pants | Wouter Van Wageningen | https://freesewing.eu/docs/designs/waralee/
+@freesewing/yuri 4.10.2 | Yuri sweater | Biou, Hellgy | https://freesewing.eu/docs/designs/yuri/
+@freesewing/models 4.10.2 | Body measurements data used to test FreeSewing designs | FreeSewing contributors | https://www.npmjs.com/package/@freesewing/models/v/4.10.2
+@freesewing/core 4.10.2 | A library for creating made-to-measure sewing patterns | FreeSewing contributors | https://www.npmjs.com/package/@freesewing/core/v/4.10.2
+@freesewing/library 4.10.2 | Design Part Library | Joost De Cock | https://www.npmjs.com/package/@freesewing/library/v/4.10.2
+@freesewing/noble 4.10.2 | Noble body block | Wouter Van Wageningen | https://www.npmjs.com/package/@freesewing/noble/v/4.10.2
+
+MIT License
+
+Copyright (c) 2022 Joost De Cock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

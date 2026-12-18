@@ -1,3 +1,4 @@
+import {WholePage} from './Whole.jsx'
 import {ExchangePanel} from './ExchangePanel.jsx'
 import {apparel,readApparel} from './exchange.js'
 import {ProfileTable,TimeLog} from './inspection.jsx'
@@ -191,7 +192,8 @@ function Workbench(){
  <div className="navScroll"><div className="sectionTitle">工作区</div>
  <button className="navitem" disabled={!!busy} onClick={()=>M('new')}><FolderOpen/>款式库 <em>4</em></button>
  <button className="navitem" disabled={!!busy} onClick={()=>{alert('');M('rules')}}><BookMarked/>进化经验库 <em>{rules.length}</em></button>
- <button className="navitem" onClick={()=>M('bench')}><FlaskConical/>跨款验证 <em>77 轮</em></button>
+ <a className="navitem wholeLaunch" href="#whole"><Layers/>整款进化 <em>逐轮对照</em></a>
+ <button className="navitem" onClick={()=>M('bench')}><FlaskConical/>跨款验证 <em>袖山 77 轮</em></button>
  <div className="sectionTitle row"><span>打版任务</span><Icon label="添加打版任务" disabled={!!busy} onClick={()=>M('new')}><Plus/></Icon></div>
  {taskList.map(pickTask)}{!taskList.length&&<p className="note">未找到匹配任务</p>}</div>
  <div className="navFoot"><button onClick={()=>M('pref')}><Settings2/>工作台偏好</button><div className="row"><span className="flex"><i className="live"/> {privateMode?'当前会话':'本机运行'}</span><span className="word">ZiYor</span></div></div>
@@ -271,4 +273,12 @@ function Workbench(){
  </div>
 }
 const FileDownIcon=FileText
-createRoot(document.getElementById('root')).render(<Workbench/>)
+function Root(){
+ const active=()=>location.hash==='#whole'||(!location.hash&&window.__wholeStart==='whole')
+ const [show,go]=use(active)
+ useEffect(()=>{const update=()=>go(active());window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[])
+ const [opened,visited]=use(!show)
+ useEffect(()=>{if(!show)visited(true)},[show])
+ return <>{(opened||!show)&&<div hidden={show} inert={show}><Workbench/></div>}{show&&<WholePage/>}</>
+}
+createRoot(document.getElementById('root')).render(<Root/>)
