@@ -1,8 +1,16 @@
 # ZiYor AI 制版工作台
 
-[整款进化](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=30#whole)　·　[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=30#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
+[整款进化](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31#whole)　·　[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
 
 公开示例，无需登录。文件在浏览器中解析。请用独立浏览器配置处理敏感资料，任务名称、文件名、尺寸、参照和经验会保存在本机当前站点。图片只在当前页面保留。清除站点数据会删除未导出的历史记录。
+
+## 看图拆片
+
+[开源成衣逐轮对照](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31&tab=openvision#whole)  ·  [工厂历史回测汇总](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31&tab=vision#whole)
+
+- 开源组为 GarmentCodeData v2。80 套正背成衣渲染分 74 组留出，另有 304 套训练候选。15 轮对比 CLIP、DINOv2、Marqo FashionCLIP、SigLIP、Qwen 及其组合。末轮四项可见属性全对 77/80，12 类部件数量全对 15/80。画面与部件分组由 ZiYor 依据 Maria Korosteleva 等的 [仿真网格和纸样](https://doi.org/10.3929/ethz-b-000690432) 重新渲染和标注，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。生成程序同源，不能等同于工厂跨款。
+- 工厂组分为六张已定位的正背技术图和四张款号待核的单面照。公开页仅含匿名汇总。图文模型、视觉语言模型、局部检测与工艺规则共 12 个候选，最后按训练折内验证选择。开发时已见错例并据此补充规则。识图、同类配片、细类及裁数、严格净样和整款通过分别计算。属于研发回测，未经工厂验收。
+- 图像权重冻结，只回放在本机完成的识别、结构预测和交叉验证。上传其他图片不会自动运行这些模型。浏览器的开源纸样生成器另在制版工作台。
 
 ## 整款进化
 
@@ -11,7 +19,7 @@
 - 开源组由 FreeSewing 4.10.2 的 22 个设计、12 个人台组合出 132 套 912 个面料版块。每次排除同设计和同人台，Simon 与 Simone 一起留出。核对数据来源和作者见 [整款许可](WHOLE-NOTICE.txt)。
 - 512 轮历史实验按训练库内的二次留出选参，保留损失下降的候选，逐轮展示在外层留出样本上的实际结果，允许如实呈现退步。第 512 轮开源测试整款通过 0 / 132，漏 358 片、多 285 片。研究中看过旧数据，不视作独立新款盲测。
 - 逐片检查旋转平移对齐后的折线边界、外接尺寸、裁数和细分类。研究阈值 5 mm。漏片、多片和自交都计入。覆盖率、已配对平均最大偏差和整套通过率分开。未做生产试缝。
-- 公开站只展示开源几何及汇总数字。另有 12 组多款分片预测和 6 版有参照同款复修，组间不能作为连续轮次。页面回放已封存结果，后台训练在独立本机任务中运行。
+- 公开站只展示开源几何及汇总数字。另有 12 组多款分片预测和 6 版有参照同款复修，组间不能作为连续轮次。页面回放已封存结果，训练与评测独立在本机执行。
 - whole-data.json 为压缩的静态评测数据。打开整款进化需要支持 DecompressionStream 的现代浏览器。
 
 ## 从一次改尺开始
