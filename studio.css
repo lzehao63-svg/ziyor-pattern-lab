@@ -345,3 +345,31 @@ aside{transition:visibility .2s,opacity .17s,transform .22s}
 @media(max-width:760px){.wbNav .wbTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.wbTabs button{font-size:12px}.vrRibbon span{font-size:12px}.wbNav>.row{padding-block:6px}.vrRibbon>div{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.vrRibbon button{min-width:0}.vrPublic .wbTrack{padding:10px 12px}}
 @media(max-width:560px){.vrInput{display:flex;align-items:stretch;padding:9px 13px}.vrImage{flex:auto;height:155px}.vrRoles h3{font-size:12px}.wbRoot .vrStats>div{padding-inline:8px}.wbRoot .vrStats small{font-size:10px;overflow-wrap:anywhere}.wbRoot .vrStats b{font-size:18px}.vrBody .wbHead select{max-width:100%;width:100%}.vrBody .wbUnder{line-height:1.55}.wbTabs button{padding-inline:3px}}
 @media(prefers-reduced-motion:reduce){.wbRoot *{animation:none!important;transition:none!important}.wbRoot button:hover,.wbRoot button:active{transform:none!important}}
+/* process and sewing review */
+.swStrip,.swInsight{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.swStrip{margin:0 0 14px}
+.swStrip .flex{gap:4px;flex-wrap:wrap}
+.swStrip button,.swStrip select{background:white;border:var(--edge);border-radius:9px;color:#45536c;padding:6px 11px;min-height:32px;font-size:13px}
+.swStrip button[aria-pressed=true]{background:#e5efff;color:#1257ce;border-color:#adcbfb}
+.swStrip button:hover{background:#eff4fd;transform:translateY(-1px)}
+.swStrip button:active{transform:scale(.97)}
+.swStrip button:focus-visible,.swStrip select:focus-visible{outline:2px solid #4782fc;outline-offset:2px}
+.swStrip select{max-width:100%}
+.wbCanvas .swPeer{stroke:#008474;stroke-width:1.55;fill:none;stroke-dasharray:7 3}
+.swPeerText{color:#067a6a}
+.swScroll{max-height:470px;overflow:auto}
+.swScroll thead th{position:sticky;top:0;background:white;z-index:2}
+.swReview details>div,.swChoice p{line-height:1.6}
+.wbRoot .swChoice{min-height:60px}
+.wbRoot .swChoice p{font-size:12px}
+.swInsight button{margin-left:auto}
+.swReview{margin-bottom:12px}
+.swStrip>*{min-width:0}
+@media(min-width:961px) and (max-width:1400px){.wbTabs button{padding-inline:7px;font-size:13px}.wbNav>.row{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px}}
+@media(max-width:960px){.wbNav>.row{flex-wrap:wrap}.swStrip .flex{gap:5px}.swStrip select{width:100%}.wbTabs{flex-wrap:wrap}}
+@media(max-width:720px){.swStrip .flex{display:none}.wbNav .wbTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.wbTabs button{line-height:1.25;white-space:normal;min-width:0}.wbLegend{flex-wrap:wrap}.wbStats.sewStats{grid-template-columns:repeat(2,minmax(0,1fr))}.wbStats.sewStats>div{grid-column:auto;min-width:0;padding-inline:10px}.sewStats>div:nth-child(even){border-right:none}.swInsight button{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.swStrip button,.swStrip select,.swReview details,.swChoice,.wbCanvas .swPeer{transition:background .2s,transform .2s,opacity .2s,color .2s}.swStrip,.swReview,.sewStats,.swPeer,.swChoice,.swScroll,.swReview details[open]>div{animation:swShow .24s ease-out}@keyframes swShow{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.swReview details::details-content{transition:opacity .18s,content-visibility .18s allow-discrete;opacity:0}.swReview details[open]::details-content{opacity:1}}
+
+.swBrief{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:18px;row-gap:4px;padding:3px 16px 16px;font-size:13px;line-height:1.65;color:#43536c}
+.swPeerText::before{content:'';border-top:2px dashed #04776c;width:16px;display:inline-block;margin-inline-end:2px}
+@media(prefers-reduced-motion:no-preference){.swBrief{animation:swShow .2s ease} .swStrip,.swReview,.swInsight,.swBrief,.sewStats{transition:all .18s ease}}

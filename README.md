@@ -1,12 +1,22 @@
 # ZiYor AI 制版工作台
 
-[整款进化](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31#whole)　·　[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
+[整款进化](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=32#whole)　·　[进入工作台](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=32#patterns)　·　[完整实验报告](https://lzehao63-svg.github.io/ziyor-pattern-lab/validation.html#validation)　·　[数据摘要](metrics.json)
 
 公开示例，无需登录。文件在浏览器中解析。请用独立浏览器配置处理敏感资料，任务名称、文件名、尺寸、参照和经验会保存在本机当前站点。图片只在当前页面保留。清除站点数据会删除未导出的历史记录。
 
+## 工艺配缝
+
+[六款制版与配缝逐轮汇总](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=32&tab=seams#whole)
+
+固定到第 42 轮的匿名研发记录。3 款衬衫和 3 款长裤共 88 个参考版块。按款留出，另外两款同类数据用于选参。历史误差指导过规则开发，尚无独立新款盲测。工厂资料与版片保留在内部工作台。
+
+- 首轮严格命中 7/88，末轮 10/88，整款均为 0/6。轮廓按原尺寸一对一配对，双向最大偏差、宽高差各不超过 5 mm，另核对细类、裁数和轮廓有效性。
+- 第 15 轮锁定成衣量。第 31 轮增加面衬贴合与袋组件。第 41 轮冻结未确认的搭量和褶数。末轮 67 项差值均在 2 mm 内，涉及 63/88 个版块。这只说明已定义的边长关系成立，仍需版师复核和样衣实测。
+- 4 个工厂版块存在微小折返或自交。另用试修副本复测前 40 轮，严格命中数未变。修复未写回评分输入。面积重合为辅助指标，不计入整款通过。
+
 ## 看图拆片
 
-[开源成衣逐轮对照](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31&tab=openvision#whole)  ·  [工厂历史回测汇总](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=31&tab=vision#whole)
+[开源成衣逐轮对照](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=32&tab=openvision#whole)  ·  [工厂历史回测汇总](https://lzehao63-svg.github.io/ziyor-pattern-lab/?v=32&tab=vision#whole)
 
 - 开源组为 GarmentCodeData v2。80 套正背成衣渲染分 74 组留出，另有 304 套训练候选。15 轮对比 CLIP、DINOv2、Marqo FashionCLIP、SigLIP、Qwen 及其组合。末轮四项可见属性全对 77/80，12 类部件数量全对 15/80。画面与部件分组由 ZiYor 依据 Maria Korosteleva 等的 [仿真网格和纸样](https://doi.org/10.3929/ethz-b-000690432) 重新渲染和标注，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。生成程序同源，不能等同于工厂跨款。
 - 工厂组分为六张已定位的正背技术图和四张款号待核的单面照。公开页仅含匿名汇总。图文模型、视觉语言模型、局部检测与工艺规则共 12 个候选，最后按训练折内验证选择。开发时已见错例并据此补充规则。识图、同类配片、细类及裁数、严格净样和整款通过分别计算。属于研发回测，未经工厂验收。
